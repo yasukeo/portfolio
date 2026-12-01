@@ -1,66 +1,66 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/navbar";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Manrope } from "next/font/google";
+import { site } from "@/data/content";
+import { Providers } from "@/components/providers";
+import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { ScrollProgress } from "@/components/scroll-progress";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Manrope({
+  variable: "--font-display",
   subsets: ["latin"],
+  display: "swap",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = DM_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Yasser Etebbai — Développeur Full-Stack",
-    template: "%s | Yasser Etebbai",
-  },
-  description:
-    "Portfolio de Yasser Etebbai — Développeur Full-Stack (Next.js/TypeScript) • Java/Spring Boot • Élève ingénieur en IA & Data",
-  metadataBase: new URL("https://yasser-etebbai.vercel.app"),
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s | Yasser Etebbai" },
+  description: site.description,
+  authors: [{ name: site.name, url: site.github }],
   openGraph: {
-    title: "Yasser Etebbai — Développeur Full-Stack",
-    description:
-      "Développeur Full-Stack (Next.js/TypeScript) • Java/Spring Boot • Élève ingénieur en IA & Data",
-    url: "https://yasser-etebbai.vercel.app",
-    siteName: "Yasser Etebbai",
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: "fr_FR",
     type: "website",
+    images: [
+      { url: "/opengraph-image", width: 1200, height: 630, alt: site.title },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yasser Etebbai — Développeur Full-Stack",
-    description:
-      "Développeur Full-Stack (Next.js/TypeScript) • Java/Spring Boot • Élève ingénieur en IA & Data",
+    title: site.title,
+    description: site.description,
+    images: ["/opengraph-image"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
+};
+export const viewport: Viewport = {
+  themeColor: "#f5f6fa",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider>
-          <ScrollProgress />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
+      <body id="top" className={`${display.variable} ${body.variable}`}>
+        <Providers>
+          <a href="#main" className="skip-link">
+            Aller au contenu
+          </a>
+          <Navigation />
+          <main id="main">{children}</main>
           <Footer />
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );
